@@ -7,13 +7,13 @@
 
 <style>
 :root {
-  --bg: #f5f7fb;
+  --bg: #f4f1ec;          /* cream background */
   --card: #ffffff;
-  --primary: #0a2540;   /* navy blue */
-  --secondary: #1f6fd6; /* blue */
-  --accent: #e6f0ff;    /* light blue */
-  --text: #1a1a1a;
-  --muted: #6b7280;
+  --primary: #18392b;    /* deep green */
+  --secondary: #2f5d46;  /* green */
+  --accent: #c9a24d;     /* gold */
+  --text: #1f2933;
+  --muted: #5f6b66;
 }
 
 * {
@@ -27,55 +27,54 @@ body {
   color: var(--text);
 }
 
-/* NAV */
+/* NAVBAR */
 nav {
+  background: var(--primary);
+  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background: white;
-  box-shadow: 0 4px 12px rgba(0,0,0,.05);
-  position: sticky;
-  top: 0;
 }
 
 nav strong {
-  color: var(--primary);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 nav button {
-  background: var(--secondary);
-  color: white;
+  background: var(--accent);
+  color: #1f2933;
   border: none;
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
+  font-weight: bold;
 }
 
 /* HERO */
 header {
   text-align: center;
-  padding: 70px 20px;
-  background: linear-gradient(120deg, #ffffff, #eaf2ff);
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #2f5d46, #18392b);
+  color: white;
 }
 
 header h1 {
-  font-size: 2.6rem;
-  color: var(--primary);
+  font-size: 2.7rem;
+  margin-bottom: 10px;
 }
 
 header p {
   max-width: 600px;
   margin: auto;
-  color: var(--muted);
+  opacity: 0.9;
 }
 
 /* SECTIONS */
 section {
   max-width: 1100px;
   margin: auto;
-  padding: 40px 20px;
+  padding: 50px 20px;
 }
 
 h2 {
@@ -95,17 +94,17 @@ h2 {
   background: var(--card);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  box-shadow: 0 8px 22px rgba(0,0,0,.1);
   transition: transform .2s;
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
 }
 
 .card img {
   width: 100%;
-  height: 160px;
+  height: 170px;
   object-fit: cover;
 }
 
@@ -114,8 +113,9 @@ h2 {
 }
 
 .price {
-  color: var(--secondary);
+  color: var(--accent);
   font-weight: bold;
+  font-size: 1.1rem;
 }
 
 /* GALLERY */
@@ -128,17 +128,17 @@ h2 {
 .gallery img {
   width: 100%;
   border-radius: 14px;
-  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
 }
 
 /* FORM */
 form {
   max-width: 500px;
   margin: auto;
-  background: white;
+  background: var(--primary);
   padding: 25px;
   border-radius: 18px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  color: white;
 }
 
 input, textarea {
@@ -146,26 +146,28 @@ input, textarea {
   margin-top: 10px;
   padding: 10px;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: none;
 }
 
 form button {
   margin-top: 15px;
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   border: none;
   border-radius: 10px;
-  background: var(--primary);
-  color: white;
+  background: var(--accent);
+  color: #1f2933;
   font-size: 1rem;
+  font-weight: bold;
   cursor: pointer;
 }
 
 /* FOOTER */
 footer {
+  background: var(--primary);
+  color: white;
   text-align: center;
   padding: 30px;
-  color: var(--muted);
 }
 </style>
 </head>
@@ -174,12 +176,12 @@ footer {
 
 <nav>
   <strong>Restaurant</strong>
-  <button onclick="alert('Reservation sent!')">Reserve</button>
+  <button>Reserve</button>
 </nav>
 
 <header>
-  <h1>Fresh • Elegant • Delicious</h1>
-  <p>A calm dining experience with carefully crafted dishes and a modern atmosphere.</p>
+  <h1>Fresh • Warm • Elegant</h1>
+  <p>A rich dining experience with natural colors and a welcoming atmosphere.</p>
 </header>
 
 <section>
@@ -241,7 +243,7 @@ footer {
 </section>
 
 <footer>
-  Blue & white restaurant website • HTML CSS JS
+  Rich green & gold restaurant website
 </footer>
 
 </body>

@@ -1,250 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<title>Restaurant</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dafa Café | Luxury Experience</title>
 <style>
+/* ===== LUXURY THEME VARIABLES ===== */
 :root {
-  --bg: #f4f1ec;          /* cream background */
-  --card: #ffffff;
-  --primary: #18392b;    /* deep green */
-  --secondary: #2f5d46;  /* green */
-  --accent: #c9a24d;     /* gold */
-  --text: #1f2933;
-  --muted: #5f6b66;
+  --bg: #0b0b0b;
+  --card: #141414;
+  --accent: #d4af37; /* Gold */
+  --accent-soft: #b8962e;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
 }
 
 * {
   box-sizing: border-box;
-  font-family: system-ui, sans-serif;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
-/* NAVBAR */
+/* ===== FLOATING PARTICLES ===== */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, #ffd966, transparent);
+  opacity: 0.5;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes goldGlow {
+  0% { box-shadow: 0 0 5px rgba(212,175,55,.3); }
+  50% { box-shadow: 0 0 15px rgba(212,175,55,.7); }
+  100% { box-shadow: 0 0 5px rgba(212,175,55,.3); }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* ===== NAVIGATION ===== */
 nav {
-  background: var(--primary);
-  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
+  padding: 15px 5%;
+  background: rgba(0,0,0,0.9);
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-
-nav strong {
-  font-size: 1.3rem;
-}
-
-nav button {
-  background: var(--accent);
-  color: #1f2933;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  cursor: pointer;
+.logo {
+  color: var(--accent);
+  font-size: 1.5rem;
   font-weight: bold;
+  letter-spacing: 2px;
+}
+.lang-toggle button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+.lang-toggle button:hover {
+  background: var(--accent);
+  color: #000;
 }
 
-/* HERO */
+/* ===== HERO SECTION ===== */
 header {
   text-align: center;
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #2f5d46, #18392b);
-  color: white;
+  padding: 120px 20px;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(11,11,11,1)), 
+              url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
 }
-
 header h1 {
-  font-size: 2.7rem;
-  margin-bottom: 10px;
+  font-size: 3.5rem;
+  margin: 0;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, #b8962e, #ffd966, #b8962e);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
 }
-
 header p {
-  max-width: 600px;
-  margin: auto;
-  opacity: 0.9;
+  color: var(--muted);
+  font-size: 1.2rem;
+  margin-top: 10px;
 }
 
-/* SECTIONS */
+/* ===== CONTENT SECTIONS ===== */
 section {
-  max-width: 1100px;
+  max-width: 1000px;
   margin: auto;
-  padding: 50px 20px;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
 }
-
 h2 {
   text-align: center;
-  margin-bottom: 30px;
-  color: var(--primary);
-}
-
-/* MENU */
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: var(--card);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 22px rgba(0,0,0,.1);
-  transition: transform .2s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-}
-
-.card img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-}
-
-.card div {
-  padding: 15px;
-}
-
-.price {
   color: var(--accent);
-  font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-/* GALLERY */
+/* ===== ACCORDION MENU ===== */
+.accordion {
+  background: var(--card);
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid #222;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.accordion-header {
+  padding: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.accordion-header:hover {
+  background: #1a1a1a;
+  color: var(--accent);
+}
+.accordion-content {
+  display: none;
+  padding: 0 20px 20px;
+  background: #141414;
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #222;
+  color: #ddd;
+}
+.menu-item span:last-child {
+  color: var(--accent);
+}
+
+/* ===== GALLERY ===== */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
 }
-
 .gallery img {
   width: 100%;
-  border-radius: 14px;
-  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid #333;
+  transition: 0.4s;
+}
+.gallery img:hover {
+  transform: scale(1.03);
+  border-color: var(--accent);
 }
 
-/* FORM */
-form {
-  max-width: 500px;
-  margin: auto;
-  background: var(--primary);
-  padding: 25px;
-  border-radius: 18px;
-  color: white;
-}
-
-input, textarea {
+/* ===== MAP ===== */
+.map-container iframe {
   width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  border: none;
+  height: 350px;
+  border-radius: 15px;
+  border: 1px solid #333;
+  filter: grayscale(1) invert(1); /* Makes map match dark theme */
 }
 
-form button {
-  margin-top: 15px;
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #1f2933;
-  font-size: 1rem;
+/* ===== FLOATING BUTTONS ===== */
+.floating-actions {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+}
+.floating-actions a {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: #000;
+  text-decoration: none;
+  border-radius: 50px;
   font-weight: bold;
-  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  animation: goldGlow 3s infinite;
 }
 
-/* FOOTER */
+/* ===== FOOTER ===== */
 footer {
-  background: var(--primary);
-  color: white;
   text-align: center;
-  padding: 30px;
+  padding: 40px;
+  background: #000;
+  color: var(--muted);
+  border-top: 1px solid #222;
+}
+
+/* RTL ADJUSTMENTS */
+body[dir="rtl"] .floating-actions {
+  right: auto;
+  left: 25px;
 }
 </style>
 </head>
-
 <body>
 
+<div class="particles"></div>
+
 <nav>
-  <strong>Restaurant</strong>
-  <button>Reserve</button>
+  <div class="logo">DAFA CAFÉ</div>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ar')">AR</button>
+  </div>
 </nav>
 
 <header>
-  <h1>Fresh • Warm • Elegant</h1>
-  <p>A rich dining experience with natural colors and a welcoming atmosphere.</p>
+  <h1 id="mainTitle">DAFA CAFÉ</h1>
+  <p id="subtitle">Modern Coffee • Drinks • Chill</p>
 </header>
 
 <section>
-  <h2>Popular Dishes</h2>
-  <div class="menu">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
-      <div>
-        <h3>Grilled Chicken</h3>
-        <p class="price">$12</p>
-      </div>
+  <h2 id="menuTitle">Menu</h2>
+  
+  <div class="accordion">
+    <div class="accordion-header">Espresso / Hot Drinks <span>+</span></div>
+    <div class="accordion-content">
+      <div class="menu-item"><span>Espresso</span><span>—</span></div>
+      <div class="menu-item"><span>Americano</span><span>—</span></div>
+      <div class="menu-item"><span>Cappuccino</span><span>—</span></div>
+      <div class="menu-item"><span>Latte</span><span>—</span></div>
     </div>
+  </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
-      <div>
-        <h3>Pasta Plate</h3>
-        <p class="price">$10</p>
-      </div>
+  <div class="accordion">
+    <div class="accordion-header">Iced Coffee <span>+</span></div>
+    <div class="accordion-content">
+      <div class="menu-item"><span>Iced Latte</span><span>—</span></div>
+      <div class="menu-item"><span>Iced Spanish Latte</span><span>—</span></div>
     </div>
+  </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1">
-      <div>
-        <h3>Burger & Fries</h3>
-        <p class="price">$9</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
-      <div>
-        <h3>Dessert</h3>
-        <p class="price">$5</p>
-      </div>
+  <div class="accordion">
+    <div class="accordion-header">Milkshakes & Smoothies <span>+</span></div>
+    <div class="accordion-content">
+      <div class="menu-item"><span>Chocolate Shake</span><span>—</span></div>
+      <div class="menu-item"><span>Mango Smoothie</span><span>—</span></div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>Gallery</h2>
+  <h2 id="galleryTitle">Gallery</h2>
   <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
-    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">
-    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
-    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80">
   </div>
 </section>
 
 <section>
-  <h2>Reservation</h2>
-  <form>
-    <input type="date" required>
-    <input type="time" required>
-    <input type="number" placeholder="Guests" required>
-    <textarea placeholder="Special requests"></textarea>
-    <button>Book Table</button>
-  </form>
+  <h2 id="locationTitle">Location & Hours</h2>
+  <div style="text-align: center; margin-bottom: 20px;">
+    <p id="hoursText">Saturday – Friday<br>9:15 AM – 11:00 PM</p>
+  </div>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3312.8!2d35.5!3d33.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2slb!4v123456789"></iframe>
+  </div>
 </section>
+
+<div class="floating-actions">
+  <a href="https://wa.me/96181916383" target="_blank">WhatsApp</a>
+  <a href="https://instagram.com/dafa__cafe" target="_blank">Instagram</a>
+</div>
 
 <footer>
-  Rich green & gold restaurant website
+  &copy; 2026 Dafa Café | Luxury Experience
 </footer>
+
+<script>
+/* GENERATE GOLD PARTICLES */
+const container = document.querySelector('.particles');
+for (let i = 0; i < 50; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = 10 + Math.random() * 20 + 's';
+  p.style.animationDelay = Math.random() * 5 + 's';
+  container.appendChild(p);
+}
+
+/* ACCORDION LOGIC */
+const headers = document.querySelectorAll(".accordion-header");
+headers.forEach(header => {
+  header.addEventListener("click", () => {
+    const content = header.nextElementSibling;
+    const isOpen = content.style.display === "block";
+    
+    // Close others
+    document.querySelectorAll(".accordion-content").forEach(c => c.style.display = "none");
+    
+    // Toggle current
+    content.style.display = isOpen ? "none" : "block";
+  });
+});
+
+/* LANGUAGE TOGGLE */
+function setLang(lang) {
+  const isAr = lang === 'ar';
+  document.body.dir = isAr ? 'rtl' : 'ltr';
+  
+  document.getElementById("menuTitle").innerText = isAr ? 'القائمة' : 'Menu';
+  document.getElementById("galleryTitle").innerText = isAr ? 'المعرض' : 'Gallery';
+  document.getElementById("locationTitle").innerText = isAr ? 'الموقع وساعات العمل' : 'Location & Hours';
+  document.getElementById("subtitle").innerText = isAr ? 'قهوة حديثة • مشروبات • أجواء هادئة' : 'Modern Coffee • Drinks • Chill';
+  document.getElementById("hoursText").innerHTML = isAr ? 'السبت – الجمعة<br>9:15 صباحاً – 11:00 مساءً' : 'Saturday – Friday<br>9:15 AM – 11:00 PM';
+}
+</script>
 
 </body>
 </html>
